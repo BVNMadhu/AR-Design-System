@@ -1,10 +1,11 @@
 // One-time extractor: pulls brand assets out of the portal's App.jsx into real files.
 // Run from the ar-design-system repo root:  node scripts/extract-images.mjs
-import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const PORTAL = 'C:/Users/BVNMadhu/Documents/AR AI Projects/ar-sc-portal - Copy';
 const OUT = resolve('plugins/ar-theme/skills/ar-theme/assets/images');
+mkdirSync(OUT, { recursive: true });
 const app = readFileSync(resolve(PORTAL, 'src/App.jsx'), 'utf8');
 
 function grabTemplate(name) {

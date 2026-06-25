@@ -315,7 +315,7 @@ select.inp option { color: #1c1c1e; }
 
 /* ── Reduce motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .row-fade, .grad-copper, .shake, .btn-copper-live,
+  .pulse, .row-fade, .grad-copper, .shake, .scale-in, .btn-copper-live,
   .btn-copper-live::after { animation: none !important; }
   .btn { transition: none; }
 }
