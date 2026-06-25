@@ -1,0 +1,8 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+# Release artifacts
+/dist/
+*.zip
+# Node (only if a script ever needs deps)
+node_modules/

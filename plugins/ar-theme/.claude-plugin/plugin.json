@@ -1,0 +1,10 @@
+{
+  "name": "ar-theme",
+  "version": "1.0.0",
+  "description": "Abhinava Rizel Copper Glass design system — copper/glass/dark-mode theme, brand assets, and layout patterns for any app. Same UI/UX as the SC Portal.",
+  "author": { "name": "Abhinava Rizel" },
+  "homepage": "https://github.com/BVNMadhu/ar-design-system",
+  "repository": "https://github.com/BVNMadhu/ar-design-system",
+  "license": "UNLICENSED",
+  "keywords": ["design-system", "theme", "copper", "glassmorphism", "dark-mode", "ar", "abhinava-rizel"]
+}

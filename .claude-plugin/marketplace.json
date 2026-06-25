@@ -1,0 +1,12 @@
+{
+  "name": "ar-design-system",
+  "owner": { "name": "Abhinava Rizel" },
+  "plugins": [
+    {
+      "name": "ar-theme",
+      "displayName": "AR Theme — Copper Glass",
+      "source": "./plugins/ar-theme",
+      "description": "Apply the Abhinava Rizel Copper Glass design system (copper/glass/dark-mode theme + brand assets + layout patterns) to any project."
+    }
+  ]
+}
