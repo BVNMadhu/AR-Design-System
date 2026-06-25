@@ -1,49 +1,38 @@
-# AR Design System — Copper Glass Theme
+# AR Design System — Copper Glass
 
-Central design system for all Abhinava Rizel apps.
+Shareable Claude Code plugin for the Abhinava Rizel Copper Glass theme. One source of
+truth, manually versioned. Same UI/UX as the SC Portal.
 
-## Files
-
-| File | Purpose |
-|------|---------|
-| `ar-theme.css` | The importable CSS — copy this into any new project |
-| `ar-design-reference.html` | Visual reference — open in browser to see all components |
-
-## How to use in a new project
-
-### Option A — Copy the file (recommended)
-Copy `ar-theme.css` into your new project's `src/` folder, then at the top of your `index.css`:
-```css
-@import './ar-theme.css';
+## Install (Claude Code / Cowork)
 ```
-
-### Option B — Reference by absolute path (local dev only)
-```css
-@import 'C:/Users/BVNMadhu/Documents/AR AI Projects/ar-design-system/ar-theme.css';
+/plugin marketplace add BVNMadhu/ar-design-system
+/plugin install ar-theme
 ```
+Then in any project: ask Claude to "apply the AR theme" (or scaffold an AR homepage/sidebar).
 
-### Option C — Vite alias
-In `vite.config.js`:
-```js
-resolve: {
-  alias: { '@ar': 'C:/Users/BVNMadhu/Documents/AR AI Projects/ar-design-system' }
-}
-```
-Then in CSS: `@import '@ar/ar-theme.css';`
+## Install without git
+Download `ar-theme-vX.Y.Z.zip` from the latest GitHub release, unzip, and drop the
+`ar-theme/` folder into your local Claude plugins/skills directory.
 
-## Dark mode toggle
-Add/remove the `dark` class on `<html>` or `<body>`:
-```js
-document.documentElement.classList.toggle('dark')
-```
+## What's inside
+- `plugins/ar-theme/skills/ar-theme/assets/ar-theme.css` — the theme (light + dark).
+- `…/assets/images/` — brand images.  `…/assets/patterns/` — sidebar / header / cards / 4 homepages.
+- `…/assets/ar-design-reference.html` — open in a browser to see everything.
 
 ## Key classes
-- `.glass` — frosted glass card
-- `.btn`, `.btn-copper`, `.btn-copper-live` — buttons
-- `.tag`, `.tag-copper`, `.tag-green` etc — badges
-- `.inp`, `.lbl` — form inputs
-- `.navbtn`, `.navbtn.active` — sidebar nav links
-- `.ar-bg-light` / `.ar-bg-dark` — mesh gradient backgrounds
-- `.grad-copper` — animated copper gradient text
-- `.h-display` — display heading style
-- `.ar-veil` — hero image overlay
+`.glass` `.glass-hi` · `.btn` `.btn-copper` `.btn-copper-live` `.btn-red` `.btn-green` ·
+`.tag` (+ `-copper/amber/green/red/blue/violet/dim`) · `.inp` `.lbl` · `.navbtn` `.navbtn.active` `.sidebar` ·
+`.ar-bg-light` `.ar-bg-dark` `.ar-veil` `.banner` · `table.grid` · `.modalwrap` ·
+`.rubber-stamp` + `.stamp-approved/rejected/pending/escalated/info` · `.chipfile` ·
+`.grad-copper` `.h-display` `.font-mono` `.neon-c/r/a/g/m` · `.pulse` `.row-fade` `.shake`
+
+Dark mode: add the `dark` class to `<html>`.
+
+## Updating (maintainer)
+1. Edit assets. 2. Bump `plugins/ar-theme/.claude-plugin/plugin.json` version + `CHANGELOG.md`.
+3. `git commit` + `git tag vX.Y.Z` + `git push --tags`. 4. Create a GitHub release.
+5. `powershell -ExecutionPolicy Bypass -File scripts/make-release-zip.ps1` and attach `dist/ar-theme-vX.Y.Z.zip`.
+6. Tell coworkers to run `/plugin update ar-theme` (or grab the new zip). Nothing auto-updates.
+
+> If you previously used the personal `~/.claude/skills/ar-theme/` skill, delete it after
+> installing this plugin to avoid a duplicate `ar-theme` skill.
