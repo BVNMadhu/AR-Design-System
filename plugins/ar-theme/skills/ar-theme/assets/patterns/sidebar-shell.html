@@ -1,0 +1,21 @@
+<!-- AR pattern: dark sidebar shell. JSX: replace class= with className=, map nav items to {items.map(...)}, toggle .active by route. -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR — Sidebar shell</title><link rel="stylesheet" href="../ar-theme.css"></head>
+<body class="ar-bg-light" style="margin:0">
+  <div style="display:flex; min-height:100vh">
+    <aside class="sidebar" style="width:240px; flex-shrink:0; padding:20px 14px; display:flex; flex-direction:column; gap:6px">
+      <div class="logo-mark" style="width:40px; height:40px; color:#E2965A; margin:6px 8px 18px"><!-- inline logo-mark.svg here --></div>
+      <button class="navbtn active">Command Deck</button>
+      <button class="navbtn">Agenda</button>
+      <button class="navbtn">Live Meeting</button>
+      <button class="navbtn">Actions</button>
+      <button class="navbtn">Decisions</button>
+      <div style="flex:1"></div>
+      <button class="navbtn">Settings</button>
+    </aside>
+    <main style="flex:1; padding:32px">
+      <h1 class="h-display" style="font-size:34px; margin:0 0 8px">Main content</h1>
+      <p class="text-dim">Sidebar stays dark in both themes by design.</p>
+    </main>
+  </div>
+</body></html>
