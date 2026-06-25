@@ -1,5 +1,4 @@
 ---
-# ar-theme skill
 name: ar-theme
 description: >
   Applies the Abhinava Rizel Copper Glass design system (copper/glass/dark-mode
