@@ -3,16 +3,37 @@
 Shareable Claude Code plugin for the Abhinava Rizel Copper Glass theme. One source of
 truth, manually versioned. Same UI/UX as the SC Portal.
 
-## Install (Claude Code / Cowork)
+## Install
+
+After installing, **restart Claude Code** and ask: *"apply the AR theme"* in any project.
+
+### Option A — Add the skill directly, one command (recommended; works in Cowork & everywhere)
+Installs the skill into `~/.claude/skills/ar-theme/` — no git, no `/plugin` needed.
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/BVNMadhu/ar-design-system/master/scripts/install-skill.ps1 | iex
+```
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/BVNMadhu/ar-design-system/master/scripts/install-skill.sh | bash
+```
+Pin a version by passing a tag, e.g. `... install-skill.ps1 v1.0.0`.
+
+### Option B — As a plugin (interactive Claude Code **CLI** only)
+`/plugin` works in the interactive `claude` terminal, **not** in Cowork/app windows.
 ```
 /plugin marketplace add BVNMadhu/ar-design-system
-/plugin install ar-theme
+/plugin install ar-theme@ar-design-system
 ```
-Then in any project: ask Claude to "apply the AR theme" (or scaffold an AR homepage/sidebar).
+This route supports `/plugin update ar-theme` for upgrades.
 
-## Install without git
-Download `ar-theme-vX.Y.Z.zip` from the latest GitHub release, unzip, and drop the
-`ar-theme/` folder into your local Claude plugins/skills directory.
+### Option C — Manual (no scripts)
+Download `ar-theme-skill-vX.Y.Z.zip` from the latest [release](https://github.com/BVNMadhu/ar-design-system/releases),
+unzip, and drop the `ar-theme/` folder into `~/.claude/skills/`. (The separate
+`ar-theme-plugin-vX.Y.Z.zip` is for the plugin route in Option B.)
+
+> Pick **one** route per machine — don't run both Option A/C and Option B, or you'll have two skills named `ar-theme`.
 
 ## What's inside
 - `plugins/ar-theme/skills/ar-theme/assets/ar-theme.css` — the theme (light + dark).
