@@ -34,5 +34,21 @@ Dark mode: add the `dark` class to `<html>`.
 5. `powershell -ExecutionPolicy Bypass -File scripts/make-release-zip.ps1` and attach `dist/ar-theme-vX.Y.Z.zip`.
 6. Tell coworkers to run `/plugin update ar-theme` (or grab the new zip). Nothing auto-updates.
 
+## Updating & rolling back (team members)
+
+**Get the latest version:**
+- Git: `/plugin marketplace update ar-design-system` then `/plugin update ar-theme`.
+  (Or use the interactive `/plugin` menu; worst case `/plugin uninstall ar-theme` + `/plugin install ar-theme`.)
+- No git: download the newest `ar-theme-vX.Y.Z.zip` from the GitHub release and replace your `ar-theme/` folder, then restart Claude Code.
+- Updating the plugin only changes what gets copied into **new** work. To pull the new look into an app you already styled, ask Claude to **"re-apply the AR theme"** in that project.
+
+**Stay on, or roll back to, an older theme — this is safe and easy:**
+The theme is **copied** into each app (not linked), so a plugin update **never changes an app you've already built**.
+- Keep the old look: do nothing — don't re-apply, and you can skip `/plugin update` entirely.
+- Roll back an app after upgrading: restore the previous stylesheet —
+  `git checkout <previous-commit> -- src/ar-theme.css`, or copy `ar-theme.css` out of an older
+  release zip (e.g. `ar-theme-v1.0.0.zip`) back into the app.
+- Different teammates can run different versions side by side — each app owns its own copy, so there's no central switch and nothing breaks underfoot.
+
 > If you previously used the personal `~/.claude/skills/ar-theme/` skill, delete it after
 > installing this plugin to avoid a duplicate `ar-theme` skill.
